@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqan13b320n6k"]
+
+[ext_resource type="Script" uid="uid://b5ctqww7tvvw1" path="res://script/common/enemy_spawner.gd" id="1_ah4w2"]
+
+[node name="EnemySpawner" type="Marker2D" unique_id=1349470092]
+script = ExtResource("1_ah4w2")

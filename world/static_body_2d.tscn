@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d2uup1rsmt8l8"]
+
+[ext_resource type="Texture2D" uid="uid://1nqqjc8s2mud" path="res://asset/object/bangku.png" id="1_8ifs2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvibt"]
+size = Vector2(36, 20)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=950085316]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1837501245]
+shape = SubResource("RectangleShape2D_lvibt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=243360023]
+texture = ExtResource("1_8ifs2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1049235190]

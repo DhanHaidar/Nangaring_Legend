@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b8nbvfp5viix7"]
+
+[ext_resource type="Script" uid="uid://dsy8eyg4b7v5" path="res://script/object/bush.gd" id="1_h07gn"]
+[ext_resource type="Shader" uid="uid://d2hie5fvk7dbe" path="res://script/common/bush.gdshader" id="1_ibcuk"]
+[ext_resource type="Texture2D" uid="uid://cb6cbhgvltout" path="res://object/large_shadow.png" id="2_38vgs"]
+[ext_resource type="Texture2D" uid="uid://b8sospkmupscl" path="res://asset/object/wildgrass.png" id="2_h07gn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h07gn"]
+shader = ExtResource("1_ibcuk")
+shader_parameter/phase_offset = 0.0
+
+[node name="bush" type="Node2D" unique_id=577061273]
+scale = Vector2(0.52, 0.52)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1881964549]
+material = SubResource("ShaderMaterial_h07gn")
+position = Vector2(0, -25.059624)
+scale = Vector2(1.5703125, 1.6328125)
+texture = ExtResource("2_h07gn")
+script = ExtResource("1_h07gn")
+
+[node name="shadow" type="Sprite2D" parent="." unique_id=934225025]
+show_behind_parent = true
+position = Vector2(0, 7.4442406)
+scale = Vector2(2.223, 1.45)
+texture = ExtResource("2_38vgs")

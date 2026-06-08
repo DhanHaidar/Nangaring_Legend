@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://d12r8c1qxtlnh"]
+
+[ext_resource type="Texture2D" uid="uid://da1gc6025jfgd" path="res://asset/visual_effect/efek awan.png" id="1_r13gh"]
+[ext_resource type="Script" uid="uid://dxn7dvcb8okfx" path="res://script/common/ghost_effect.gd" id="2_6uj06"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r13gh"]
+atlas = ExtResource("1_r13gh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uj06"]
+atlas = ExtResource("1_r13gh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13dyk"]
+atlas = ExtResource("1_r13gh")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7u1ws"]
+atlas = ExtResource("1_r13gh")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2u7g0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r13gh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uj06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13dyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7u1ws")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Ghost_Effect" type="AnimatedSprite2D" unique_id=1347088462]
+sprite_frames = SubResource("SpriteFrames_2u7g0")
+autoplay = "default"
+frame = 1
+frame_progress = 0.44612795
+script = ExtResource("2_6uj06")

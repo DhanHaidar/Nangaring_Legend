@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bffrdy8eli23a"]
+
+[ext_resource type="Script" uid="uid://da6npi4l0kw2o" path="res://script/object/key.gd" id="1_tq1w4"]
+[ext_resource type="Texture2D" uid="uid://crdtq7cggsfi8" path="res://asset/object/goldkey.png" id="2_istbc"]
+[ext_resource type="Texture2D" uid="uid://7mnfuyx31py8" path="res://object/medium_shadow.png" id="3_cxxwo"]
+
+[sub_resource type="Gradient" id="Gradient_cxxwo"]
+offsets = PackedFloat32Array(0.3474026, 0.5616883)
+colors = PackedColorArray(1.0039216, 0.9999855, 0.6496686, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hkt4m"]
+gradient = SubResource("Gradient_cxxwo")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_istbc"]
+
+[sub_resource type="Gradient" id="Gradient_hkt4m"]
+offsets = PackedFloat32Array(0.0097402595, 0.65909094)
+colors = PackedColorArray(1, 1, 0.67058825, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lybs7"]
+gradient = SubResource("Gradient_hkt4m")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Key" type="Area2D" unique_id=22228852]
+collision_mask = 2
+script = ExtResource("1_tq1w4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2146172084]
+position = Vector2(0, -10)
+texture = ExtResource("2_istbc")
+hframes = 3
+vframes = 3
+
+[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=1439626011]
+scale = Vector2(0.395, 0.395)
+texture = SubResource("GradientTexture2D_hkt4m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1281220961]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_istbc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1627197610]
+position = Vector2(0, 8)
+texture = ExtResource("3_cxxwo")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2124775179]
+color = Color(1, 1, 0.81960785, 1)
+energy = 0.35
+texture = SubResource("GradientTexture2D_lybs7")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=199642800]
+color = Color(1, 1, 0.81960785, 1)
+energy = 0.35
+texture = SubResource("GradientTexture2D_lybs7")

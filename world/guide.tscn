@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://d3x3plov1pu78"]
+
+[ext_resource type="Script" uid="uid://b4lk3f2pk2aqd" path="res://script/common/guide.gd" id="1_jko3c"]
+[ext_resource type="Texture2D" uid="uid://dgpnt1mcq0cc6" path="res://asset/object/bungaajaib.png" id="2_m6dte"]
+
+[node name="Guide" type="CanvasLayer" unique_id=2098343454]
+script = ExtResource("1_jko3c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1877278023]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1297061567]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 162.00002
+offset_right = 328.0
+offset_bottom = 185.00002
+scale = Vector2(0.315, 0.315)
+text = "bunga nangaring"
+
+[node name="Label" type="Label" parent="." unique_id=1306531974]
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 33.0
+scale = Vector2(0.35, 0.35)
+text = "Petunjuk permainan"
+
+[node name="Label4" type="Label" parent="." unique_id=431210253]
+offset_left = 165.0
+offset_top = 12.0
+offset_right = 324.0
+offset_bottom = 35.0
+scale = Vector2(0.35, 0.35)
+text = "Halaman terakhir..."
+
+[node name="Label2" type="Label" parent="." unique_id=1873216100]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 28.000004
+offset_right = 137.26984
+offset_bottom = 313.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+text = "Control :
+1. [ WASD ] untuk bergerak
+2. [ ENTER ] untuk menyerang/menghancurkan objek
+3. [ E ] untuk interact (membuka gerbang)
+
+Level :
+1. MUDAH   : Darah berkurang  dikali 1
+2. NORMAL : Darah berkurang dikali 5
+3. SULIT 	      : Darah berkurang dikali 10
+
+Objective:
+1. mengumpulkan bunga nangaring sebanyak banyaknya (sistem point)
+2. menghadapi makhluk penjaga bunga nangaring (point berkurang jika terkena makhluk nya, kamu bisa heal dengan jamur)
+3. cari 3 kunci pada setiap stage untuk membuka gerbang jalan keluar"
+autowrap_mode = 2
+
+[node name="Label3" type="Label" parent="." unique_id=265256896]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_top = 22.999998
+offset_right = 310.84125
+offset_bottom = 308.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+text = "
+\" Kondisi Nenek malam ini semakin memburuk. Semua tabib desa sudah menyerah, mengatakan bahwa tak ada lagi yang bisa dilakukan. Tapi aku menolak untuk pasrah.\"
+
+\"Di sebuah perkamen tua, aku menemukan kisah tentang Lembah Demiti—tempat kelam yang dipenuhi hawa gaib tak kasat mata. Konon, di dasar lembah itu tumbuh sekuntum Bunga Ajaib yang sari patinya mampu menolak kematian dan menyembuhkan penyakit terburuk sekalipun.\"
+
+\"Banyak yang bilang masuk ke sana adalah murni tindakan bunuh diri. Tapi bagiku, ini adalah rute terakhir. Besok sebelum fajar menyingsing, aku akan pergi. Bertahanlah, Nek... Aku berjanji akan membawanya pulang.\"
+"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1481768587]
+offset_left = 255.99998
+offset_top = 157.0
+offset_right = 376.45453
+offset_bottom = 188.0
+scale = Vector2(0.44, 0.44)
+text = "Back "
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1070398382]
+position = Vector2(217, 146)
+scale = Vector2(0.57812506, 0.5703126)
+texture = ExtResource("2_m6dte")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

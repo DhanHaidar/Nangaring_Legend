@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ds86l4kbfe5gs"]
+
+[ext_resource type="Script" uid="uid://b21ooqxm2u8vo" path="res://ghost_enemy.gd" id="1_e334w"]
+[ext_resource type="Texture2D" uid="uid://b7gkeglvxln7j" path="res://player/tuyul.png" id="2_x5ds0"]
+[ext_resource type="Script" uid="uid://c0mlbytehywqp" path="res://damage_boxes/hitbox.gd" id="3_1teav"]
+[ext_resource type="Script" uid="uid://2fc3e665qdtc" path="res://damage_boxes/hurtbox.gd" id="4_elbcx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e334w"]
+size = Vector2(28, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5ds0"]
+size = Vector2(28, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e334w"]
+
+[node name="GhostEnemy" type="CharacterBody2D" unique_id=518263664]
+script = ExtResource("1_e334w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=637349954]
+texture = ExtResource("2_x5ds0")
+hframes = 32
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1299025747]
+script = ExtResource("3_1teav")
+metadata/_custom_type_script = "uid://c0mlbytehywqp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=524472089]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_e334w")
+
+[node name="AppearTimer" type="Timer" parent="." unique_id=1295803058]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1466573692]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("4_elbcx")
+metadata/_custom_type_script = "uid://2fc3e665qdtc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2105474928]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_x5ds0")
+
+[node name="VanishTimer" type="Timer" parent="." unique_id=483534647]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=686019938]
+position = Vector2(0, 12)
+shape = SubResource("CircleShape2D_e334w")

@@ -1,0 +1,371 @@
+[gd_scene format=3 uid="uid://b42w2ad5hidk8"]
+
+[ext_resource type="Texture2D" uid="uid://b7gkeglvxln7j" path="res://asset/karakter/tuyul.png" id="1_cbp67"]
+[ext_resource type="Script" uid="uid://r5m2lcn4c07y" path="res://script/karakter/tuyul.gd" id="1_p8vr2"]
+[ext_resource type="Texture2D" uid="uid://cb6cbhgvltout" path="res://object/large_shadow.png" id="3_amit2"]
+[ext_resource type="Script" uid="uid://2fc3e665qdtc" path="res://damage_boxes/hurtbox.gd" id="4_fj0xo"]
+[ext_resource type="Script" uid="uid://c0mlbytehywqp" path="res://damage_boxes/hitbox.gd" id="5_e08qe"]
+[ext_resource type="AudioStream" uid="uid://bhm7rvruwh3oh" path="res://sound_effect/tuyul_TpdhGxb0.mp3" id="6_i0d3k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p8vr2"]
+radius = 11.0
+
+[sub_resource type="Animation" id="Animation_cbp67"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_i0d3k"]
+resource_name = "hit"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_p8vr2"]
+resource_name = "move_down"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10111655, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_e08qe"]
+resource_name = "ty_move_left"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28, 29, 30, 31]
+}
+
+[sub_resource type="Animation" id="Animation_amit2"]
+resource_name = "ty_move_right"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 9, 10, 11, 12, 13, 14, 15]
+}
+
+[sub_resource type="Animation" id="Animation_fj0xo"]
+resource_name = "ty_move_up"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [16, 17, 18, 19, 20, 21, 22, 23]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_amit2"]
+_data = {
+&"RESET": SubResource("Animation_cbp67"),
+&"hit": SubResource("Animation_i0d3k"),
+&"move_down": SubResource("Animation_p8vr2"),
+&"ty_move_left": SubResource("Animation_e08qe"),
+&"ty_move_right": SubResource("Animation_amit2"),
+&"ty_move_up": SubResource("Animation_fj0xo")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bshb4"]
+animation = &"ty_move_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0pa6i"]
+animation = &"ty_move_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bn5t8"]
+animation = &"ty_move_up"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ymkhc"]
+animation = &"move_down"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_8asgj"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_bshb4")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_0pa6i")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_bn5t8")
+blend_point_2/pos = Vector2(0, 1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_ymkhc")
+blend_point_3/pos = Vector2(0, -1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8asgj"]
+animation = &"hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5oryq"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tvqll"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5n42q"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qq0qv"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_bshb4"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_5oryq")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_tvqll")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_5n42q")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_qq0qv")
+blend_point_3/pos = Vector2(0, -1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i0d3k"]
+animation = &"ty_move_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mogsl"]
+animation = &"move_down"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gclcg"]
+animation = &"ty_move_right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kustr"]
+animation = &"ty_move_up"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_p8vr2"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_i0d3k")
+blend_point_0/pos = Vector2(-0.90000004, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_mogsl")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_gclcg")
+blend_point_2/pos = Vector2(0.90000004, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_kustr")
+blend_point_3/pos = Vector2(0, 1)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p8vr2"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_amit2"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fj0xo"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e08qe"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_i0d3k"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_p8vr2")
+blend_point_0/pos = Vector2(-1, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_amit2")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_fj0xo")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_e08qe")
+blend_point_3/pos = Vector2(0, -1)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_amit2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fj0xo"]
+advance_mode = 2
+advance_expression = "is_player_in_range()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e08qe"]
+advance_mode = 2
+advance_expression = "not is_player_in_range()"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mogsl"]
+states/Chase/node = SubResource("AnimationNodeBlendSpace2D_p8vr2")
+states/Chase/position = Vector2(386, 179)
+states/Idle/node = SubResource("AnimationNodeBlendSpace2D_i0d3k")
+states/Idle/position = Vector2(369, 76)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_amit2"), "Idle", "Chase", SubResource("AnimationNodeStateMachineTransition_fj0xo"), "Chase", "Idle", SubResource("AnimationNodeStateMachineTransition_e08qe")]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p8vr2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i0d3k"]
+advance_mode = 2
+advance_expression = "can_see_player()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mogsl"]
+advance_mode = 2
+advance_expression = "not can_see_player()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ban4q"]
+advance_mode = 2
+advance_expression = "velocity == Vector2(0.0)"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fj0xo"]
+states/Chase/node = SubResource("AnimationNodeBlendSpace2D_8asgj")
+states/Chase/position = Vector2(363, 177)
+states/HitState/node = SubResource("AnimationNodeAnimation_8asgj")
+states/HitState/position = Vector2(510.35675, 79)
+states/Idle/node = SubResource("AnimationNodeBlendSpace2D_bshb4")
+states/Idle/position = Vector2(363, 73)
+states/MoveState/node = SubResource("AnimationNodeStateMachine_mogsl")
+states/MoveState/position = Vector2(584, 168)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_p8vr2"), "Idle", "Chase", SubResource("AnimationNodeStateMachineTransition_i0d3k"), "Chase", "Idle", SubResource("AnimationNodeStateMachineTransition_mogsl"), "HitState", "Idle", SubResource("AnimationNodeStateMachineTransition_ban4q")]
+graph_offset = Vector2(150.35677, 0)
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_amit2"]
+graph_offset = Vector2(-52.19008, 62.859497)
+nodes/output/position = Vector2(600, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_fj0xo")
+nodes/StateMachine/position = Vector2(240, 40)
+node_connections = [&"output", 0, &"StateMachine"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amit2"]
+size = Vector2(20, 27.272728)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj0xo"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e08qe"]
+bg_color = Color(0.9411765, 0, 0.2627451, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e08qe"]
+size = Vector2(20, 27.171715)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=300679944]
+scale = Vector2(0.99, 0.99)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_p8vr2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2053026965]
+position = Vector2(0, -8.080811)
+scale = Vector2(0.645, 0.645)
+texture = ExtResource("1_cbp67")
+offset = Vector2(0, -6.2015476)
+hframes = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=608065531]
+position = Vector2(0, -1.0808105)
+scale = Vector2(0.735, 0.735)
+shape = SubResource("CircleShape2D_p8vr2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=831959506]
+root_node = NodePath("../AnimationTree")
+libraries/ = SubResource("AnimationLibrary_amit2")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1807531867]
+root_node = NodePath(".")
+tree_root = SubResource("AnimationNodeBlendTree_amit2")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/StateMachine/Chase/blend_position = Vector2(0, 0)
+parameters/StateMachine/Idle/blend_position = Vector2(0, 0)
+parameters/StateMachine/MoveState/Chase/blend_position = Vector2(0, 0)
+parameters/StateMachine/MoveState/Idle/blend_position = Vector2(0, 0)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1047480238]
+position = Vector2(0, 0.04040146)
+target_position = Vector2(8, 0)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=208389368]
+show_behind_parent = true
+position = Vector2(0, 2.1755981)
+scale = Vector2(0.734, 0.675)
+texture = ExtResource("3_amit2")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=950330966]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("4_fj0xo")
+metadata/_custom_type_script = "uid://2fc3e665qdtc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1906546762]
+position = Vector2(0, -12.626262)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_amit2")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=124805499]
+offset_left = -9.090909
+offset_top = -38.38384
+offset_right = 90.23609
+offset_bottom = -18.758839
+scale = Vector2(0.18, 0.18)
+theme_override_styles/background = SubResource("StyleBoxFlat_fj0xo")
+theme_override_styles/fill = SubResource("StyleBoxFlat_e08qe")
+show_percentage = false
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1137720664]
+script = ExtResource("5_e08qe")
+metadata/_custom_type_script = "uid://c0mlbytehywqp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1276298921]
+position = Vector2(0, -12.676766)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_e08qe")
+
+[node name="VoiceSound" type="AudioStreamPlayer2D" parent="." unique_id=1486325499]
+stream = ExtResource("6_i0d3k")
+max_distance = 100.0
+
+[node name="VoiceTimer" type="Timer" parent="." unique_id=1269433891]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="VoiceTimer" to="." method="_on_voice_timer_timeout"]

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c28222cwpaxup"]
+
+[ext_resource type="Texture2D" uid="uid://cb081a1fhenu6" path="res://asset/object/lamp.png" id="1_pocn1"]
+[ext_resource type="Texture2D" uid="uid://7mnfuyx31py8" path="res://object/medium_shadow.png" id="2_l4bkg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pocn1"]
+
+[sub_resource type="Gradient" id="Gradient_pocn1"]
+offsets = PackedFloat32Array(0, 0.7105263)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l4bkg"]
+gradient = SubResource("Gradient_pocn1")
+width = 121
+height = 82
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_l4bkg"]
+offsets = PackedFloat32Array(0, 0.7105263)
+colors = PackedColorArray(1, 1, 0.74509805, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8fg3q"]
+gradient = SubResource("Gradient_l4bkg")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="StreetLamp" type="StaticBody2D" unique_id=1370842312]
+scale = Vector2(1.135, 1.135)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=79972111]
+position = Vector2(0, 6.4977956)
+scale = Vector2(0.955, 0.955)
+shape = SubResource("CircleShape2D_pocn1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=647604802]
+position = Vector2(0, -17.621151)
+texture = ExtResource("1_pocn1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1419699960]
+show_behind_parent = true
+position = Vector2(0, 10.378853)
+texture = ExtResource("2_l4bkg")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1138202669]
+position = Vector2(0, -0.121147156)
+scale = Vector2(1, 1.2073171)
+texture = SubResource("GradientTexture2D_l4bkg")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=755508742]
+position = Vector2(0, -36.24613)
+scale = Vector2(0.50000006, 0.41796875)
+color = Color(0.74132043, 0.72692233, 7.70092e-07, 1)
+texture = SubResource("GradientTexture2D_8fg3q")

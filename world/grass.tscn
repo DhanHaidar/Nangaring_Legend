@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://0i50x6syxwur"]
+
+[ext_resource type="Script" uid="uid://cc6n8byt5uiw8" path="res://script/object/grass.gd" id="1_6gvtj"]
+[ext_resource type="Texture2D" uid="uid://dgpnt1mcq0cc6" path="res://asset/object/bungaajaib.png" id="2_aervy"]
+[ext_resource type="Script" uid="uid://2fc3e665qdtc" path="res://damage_boxes/hurtbox.gd" id="3_aervy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gvtj"]
+size = Vector2(20, 14.552375)
+
+[sub_resource type="Gradient" id="Gradient_aervy"]
+offsets = PackedFloat32Array(0.06168831, 0.65909094)
+colors = PackedColorArray(0.80784315, 1, 0.58431375, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3sb01"]
+gradient = SubResource("Gradient_aervy")
+width = 85
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="grass" type="Node2D" unique_id=857112040]
+scale = Vector2(1.385, 1.385)
+script = ExtResource("1_6gvtj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1437980927]
+position = Vector2(0, -2.888088)
+scale = Vector2(0.405, 0.405)
+texture = ExtResource("2_aervy")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1583059646]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("3_aervy")
+metadata/_custom_type_script = "uid://2fc3e665qdtc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=131209037]
+position = Vector2(0, 0.36101106)
+scale = Vector2(0.645, 0.645)
+shape = SubResource("RectangleShape2D_6gvtj")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1964108391]
+position = Vector2(-0.7220217, -2.8880873)
+scale = Vector2(0.31, 0.31)
+energy = 0.2
+texture = SubResource("GradientTexture2D_3sb01")

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bx63qpik8pffk"]
+
+[ext_resource type="Script" uid="uid://dy6r8pj5s5i1q" path="res://script/object/gate.gd" id="1_yudw0"]
+[ext_resource type="PackedScene" uid="uid://dj51pofbfw18o" path="res://world/ending_screen.tscn" id="2_t0u4o"]
+[ext_resource type="Texture2D" uid="uid://che6cln5hl6fn" path="res://object/gate_wooden.png" id="3_t0u4o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1v3w4"]
+size = Vector2(86, 61)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t0u4o"]
+size = Vector2(124, 93.5)
+
+[node name="Gate" type="StaticBody2D" unique_id=34733839]
+y_sort_enabled = true
+scale = Vector2(0.665, 0.665)
+collision_mask = 2
+script = ExtResource("1_yudw0")
+next_scene = ExtResource("2_t0u4o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1347166250]
+position = Vector2(-93.288414, -46.671875)
+scale = Vector2(0.845, 0.845)
+texture = ExtResource("3_t0u4o")
+offset = Vector2(110.335, 28.473549)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=394090184]
+position = Vector2(-0.055333186, -17.111723)
+shape = SubResource("RectangleShape2D_1v3w4")
+
+[node name="InteractionZone" type="Area2D" parent="." unique_id=328207533]
+position = Vector2(-0.055333186, -22.611723)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=1272367325]
+position = Vector2(-1, -9)
+shape = SubResource("RectangleShape2D_t0u4o")

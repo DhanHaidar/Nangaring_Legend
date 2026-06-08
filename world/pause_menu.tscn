@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://334ndddham22"]
+
+[ext_resource type="Script" uid="uid://bvxudv20tbsij" path="res://script/common/pause_menu.gd" id="1_8fupx"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=770182252]
+process_mode = 3
+script = ExtResource("1_8fupx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=316438098]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4745098)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1680933571]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_top = -18.516129
+offset_right = 111.0
+offset_bottom = 47.48387
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.57, 0.57)
+
+[node name="Pause" type="Button" parent="ColorRect/VBoxContainer" unique_id=122535993]
+layout_mode = 2
+text = "Continue"
+
+[node name="Quit" type="Button" parent="ColorRect/VBoxContainer" unique_id=1298661037]
+layout_mode = 2
+text = "Quit"
+
+[node name="TombolPauseLayar" type="Button" parent="." unique_id=2069869026]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -14.513519
+offset_top = 3.0000002
+offset_right = 77.48648
+offset_bottom = 34.0
+grow_horizontal = 2
+scale = Vector2(0.3, 0.3)
+text = "Menu [esc]"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/Pause" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="TombolPauseLayar" to="." method="_on_tombol_pause_layar_pressed"]
